@@ -1,0 +1,18 @@
+[project]
+name = "mrt2-linux"
+version = "0.1.0"
+description = "Linux/NVIDIA real-time live-instrument host for Magenta RealTime 2 (JAX backend)"
+requires-python = ">=3.12"
+# magenta-rt + jax[cuda13] are provided by the shared magenta-realtime venv.
+# python-rtmidi: MIDI input for the Jam app (Phase 4). fastapi/uvicorn: web bridge.
+# PySide6: native QtWebEngine window for `jam` (default; D1) — QtWebEngine ships in
+# PySide6-Addons, pulled in by the PySide6 meta-package.
+# JACK-Client: named JACK output ports + auto-wire for --jack (D2); run under pw-jack.
+dependencies = ["numpy", "sounddevice", "python-rtmidi", "PySide6", "JACK-Client"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["mrt2_linux*"]
